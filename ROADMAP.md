@@ -31,3 +31,21 @@
 - [ ] Monitoring and error tracking.
 - [ ] Collect user feedback.
 - [ ] Prioritize improvements using real usage.
+
+## Phase 2 — Frontend MVP Progress
+- [x] Homepage and topic discovery UI.
+- [x] Topic detail pages.
+- [x] Demo voting interaction.
+- [x] Demo results and leaderboard.
+- [ ] Create topic interface.
+- [ ] Submit option interface.
+- [ ] Frontend accessibility and responsive review.
+
+## Phase 2 — Frontend MVP Progress
+- [x] Homepage and topic discovery UI.
+- [x] Topic detail pages.
+- [x] Demo voting interaction.
+- [x] Demo results and leaderboard.
+- [ ] Create topic interface.
+- [ ] Submit option interface.
+- [ ] Frontend accessibility and responsive review.

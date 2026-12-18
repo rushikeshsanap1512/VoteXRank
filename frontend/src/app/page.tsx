@@ -257,7 +257,7 @@ export default function Home() {
 
                 <div className="mt-auto flex items-center justify-between border-t border-white/[0.07] pt-5 mt-6">
                   <span className="text-xs text-slate-500">{topic.votes} votes</span>
-                  <a href="#create" className="text-sm font-semibold text-violet-400 transition group-hover:text-violet-300">
+                  <a href={`/topics/${topic.id}`} className="text-sm font-semibold text-violet-400 transition group-hover:text-violet-300">
                     Explore topic →
                   </a>
                 </div>

@@ -23,3 +23,33 @@
 ## Risks and Notes
 - Demo data is not real voting data.
 - Vote totals must eventually be calculated and validated by the backend.
+
+## Completed — Topic Details and Demo Voting
+- [x] Create shared demo topic data.
+- [x] Implement dynamic topic detail routes.
+- [x] Implement option selection.
+- [x] Implement demo vote submission.
+- [x] Display updated percentages and leaderboard.
+- [x] Verify invalid topic returns 404.
+- [x] Verify lint and production build.
+- [x] Verify voting interaction in browser.
+
+## Current Limitations
+- Votes are not persistent.
+- Authentication is not implemented.
+- Voting is demo-only and not protected against manipulation.
+
+## Completed — Topic Details and Demo Voting
+- [x] Create shared demo topic data.
+- [x] Implement dynamic topic detail routes.
+- [x] Implement option selection.
+- [x] Implement demo vote submission.
+- [x] Display updated percentages and leaderboard.
+- [x] Verify invalid topic returns 404.
+- [x] Verify lint and production build.
+- [x] Verify voting interaction in browser.
+
+## Current Limitations
+- Votes are not persistent.
+- Authentication is not implemented.
+- Voting is demo-only and not protected against manipulation.

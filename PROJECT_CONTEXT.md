@@ -49,3 +49,19 @@ A user can discover topics, create a topic, submit options, vote, and see rankin
 - Development server verified.
 - Production build and lint verified.
 - First product homepage implementation in progress.
+
+## Progress Update — December 2026
+- Homepage implemented and committed.
+- Dynamic topic detail routes implemented.
+- Demo voting and result calculation implemented.
+- Invalid topic IDs return 404.
+- Lint and production build verified.
+- Backend and persistent voting are not implemented yet.
+
+## Progress Update — December 2026
+- Homepage implemented and committed.
+- Dynamic topic detail routes implemented.
+- Demo voting and result calculation implemented.
+- Invalid topic IDs return 404.
+- Lint and production build verified.
+- Backend and persistent voting are not implemented yet.

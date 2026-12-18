@@ -24,3 +24,21 @@ Reason: Client-side vote counts can be manipulated.
 
 ## Future Decisions
 Record database, authentication, API, deployment and other significant architecture decisions here when evaluated.
+
+### 6. Demo voting state
+Decision: Use React component state for the initial voting demonstration.
+Reason: Validate the interaction before backend integration.
+Limitation: Votes reset on refresh and are not authoritative.
+
+### 7. Vote integrity
+Decision: Real vote persistence and duplicate-vote prevention belong on the backend.
+Reason: Client-side state and local storage cannot enforce trustworthy voting.
+
+### 6. Demo voting state
+Decision: Use React component state for the initial voting demonstration.
+Reason: Validate the interaction before backend integration.
+Limitation: Votes reset on refresh and are not authoritative.
+
+### 7. Vote integrity
+Decision: Real vote persistence and duplicate-vote prevention belong on the backend.
+Reason: Client-side state and local storage cannot enforce trustworthy voting.
