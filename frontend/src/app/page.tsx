@@ -1,38 +1,5 @@
-const topics = [
-  {
-    id: "01",
-    category: "Technology",
-    icon: "⚡",
-    title: "Which AI tool is the most useful in 2026?",
-    description: "The community is deciding which AI assistant deserves the top spot.",
-    votes: "2.4k",
-    options: ["ChatGPT", "Claude", "Gemini"],
-    trending: true,
-    color: "violet",
-  },
-  {
-    id: "02",
-    category: "Entertainment",
-    icon: "🎬",
-    title: "Which movie franchise is the greatest?",
-    description: "Vote for the franchise that has made the biggest impact.",
-    votes: "1.8k",
-    options: ["Marvel", "Harry Potter", "Star Wars"],
-    trending: true,
-    color: "pink",
-  },
-  {
-    id: "03",
-    category: "Lifestyle",
-    icon: "☕",
-    title: "What's the ultimate productivity habit?",
-    description: "Share the habit that makes your day more productive.",
-    votes: "986",
-    options: ["Early mornings", "Deep work", "Daily planning"],
-    trending: false,
-    color: "blue",
-  },
-];
+import Link from "next/link";
+import TopicGrid from "@/components/topics/topic-grid";
 
 const rankings = [
   { name: "ChatGPT", category: "AI Assistant", votes: "8,420", score: "94%" },
@@ -101,12 +68,12 @@ export default function Home() {
             >
               Log in
             </a>
-            <a
-              href="#create"
+            <Link
+              href="/topics/create"
               className="rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:bg-violet-500"
             >
               Create topic <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
           </div>
         </nav>
       </header>
@@ -139,12 +106,12 @@ export default function Home() {
               >
                 Explore topics <span aria-hidden="true">→</span>
               </a>
-              <a
-                href="#create"
+              <Link
+                href="/topics/create"
                 className="rounded-xl border border-white/10 bg-white/[0.04] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/[0.08]"
               >
                 Create a topic
-              </a>
+              </Link>
             </div>
 
             <div className="mt-12 flex flex-wrap gap-x-10 gap-y-5">
@@ -215,55 +182,12 @@ export default function Home() {
               title="Explore the community"
               description="Find a topic you care about. Every vote helps shape the leaderboard."
             />
-            <a href="#create" className="mb-8 text-sm font-semibold text-violet-400 hover:text-violet-300">
+            <Link href="/topics/create" className="mb-8 text-sm font-semibold text-violet-400 hover:text-violet-300">
               Have an idea? Create a topic →
-            </a>
+            </Link>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {topics.map((topic) => (
-              <article
-                key={topic.id}
-                className="group flex flex-col rounded-2xl border border-white/[0.08] bg-[#111322] p-6 transition duration-300 hover:-translate-y-1 hover:border-violet-400/30 hover:bg-[#15172a]"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/10 text-xl">
-                    {topic.icon}
-                  </span>
-                  {topic.trending && (
-                    <span className="rounded-full border border-orange-400/20 bg-orange-400/[0.08] px-3 py-1 text-[11px] font-semibold text-orange-300">
-                      ↗ Trending
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-6 text-xs font-bold uppercase tracking-widest text-violet-400">
-                  {topic.category}
-                </p>
-                <h3 className="mt-2 min-h-[56px] text-lg font-bold leading-7 text-white">
-                  {topic.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-slate-400">
-                  {topic.description}
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {topic.options.map((option) => (
-                    <span key={option} className="rounded-lg border border-white/[0.07] bg-white/[0.03] px-2.5 py-1.5 text-xs text-slate-300">
-                      {option}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-auto flex items-center justify-between border-t border-white/[0.07] pt-5 mt-6">
-                  <span className="text-xs text-slate-500">{topic.votes} votes</span>
-                  <a href={`/topics/${topic.id}`} className="text-sm font-semibold text-violet-400 transition group-hover:text-violet-300">
-                    Explore topic →
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
+          <TopicGrid />
         </div>
       </section>
 
@@ -303,9 +227,9 @@ export default function Home() {
             <p className="mt-4 text-sm leading-7 text-slate-400">
               Join the community, share your perspective, and help decide what deserves to rank first.
             </p>
-            <a href="#explore" className="mt-8 inline-flex rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#111322] transition hover:bg-violet-100">
+            <Link href="/topics/create" className="mt-8 inline-flex rounded-xl bg-white px-5 py-3 text-sm font-bold text-[#111322] transition hover:bg-violet-100">
               Find your next topic →
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -319,10 +243,10 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-300">
             Create a topic and let the community decide. Your next great conversation starts here.
           </p>
-          <a href="#explore" className="mt-8 inline-flex rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-violet-950 transition hover:bg-violet-100">
+          <Link href="/topics/create" className="mt-8 inline-flex rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-violet-950 transition hover:bg-violet-100">
             Get started →
-          </a>
-          <p className="mt-4 text-xs text-slate-400">Topic creation will be enabled in a later MVP iteration.</p>
+          </Link>
+
         </div>
       </section>
 

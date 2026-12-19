@@ -5,47 +5,41 @@
 - [x] Create Next.js frontend.
 - [x] Verify development server.
 - [x] Verify production build and lint.
-- [ ] Build product homepage.
 
 ## Phase 2 — Frontend MVP
-- [ ] Topic discovery page.
-- [ ] Topic detail and voting interface.
-- [ ] Create topic interface.
-- [ ] Submit option interface.
-- [ ] Responsive and accessibility review.
+- [x] Build product homepage.
+- [x] Build topic discovery UI.
+- [x] Build topic detail and voting interface.
+- [x] Build demo results and leaderboard.
+- [x] Build Create Topic interface.
+- [x] Validate topic title, description, category, and options.
+- [x] Share created topics through client-side state.
+- [x] Persist demo topics in sessionStorage for the current tab.
+- [x] Add Suspense boundary around dynamic topic params.
+- [ ] Build submit-option interface for existing topics.
+- [ ] Complete responsive and accessibility review.
+- [ ] Add frontend automated tests.
 
 ## Phase 3 — Backend
 - [ ] Finalize API and database architecture.
 - [ ] Implement authentication and authorization.
 - [ ] Implement topic and option APIs.
-- [ ] Implement secure voting and ranking logic.
+- [ ] Implement secure voting and duplicate-vote prevention.
+- [ ] Implement server-authoritative ranking logic.
 
 ## Phase 4 — Integration and Quality
 - [ ] Connect frontend to backend.
-- [ ] Add automated tests.
+- [ ] Replace demo storage and state with backend persistence.
+- [ ] Add automated integration tests.
 - [ ] Verify security and edge cases.
-- [ ] Performance and accessibility checks.
+- [ ] Complete performance and accessibility checks.
 
 ## Phase 5 — Launch
 - [ ] Production deployment.
 - [ ] Monitoring and error tracking.
+- [ ] Backups and recovery strategy.
 - [ ] Collect user feedback.
 - [ ] Prioritize improvements using real usage.
 
-## Phase 2 — Frontend MVP Progress
-- [x] Homepage and topic discovery UI.
-- [x] Topic detail pages.
-- [x] Demo voting interaction.
-- [x] Demo results and leaderboard.
-- [ ] Create topic interface.
-- [ ] Submit option interface.
-- [ ] Frontend accessibility and responsive review.
-
-## Phase 2 — Frontend MVP Progress
-- [x] Homepage and topic discovery UI.
-- [x] Topic detail pages.
-- [x] Demo voting interaction.
-- [x] Demo results and leaderboard.
-- [ ] Create topic interface.
-- [ ] Submit option interface.
-- [ ] Frontend accessibility and responsive review.
+## Scope Guard
+Do not introduce unnecessary features, microservices, or infrastructure before the MVP has been validated with users.
