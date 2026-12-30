@@ -1,0 +1,88 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum VoteMode {
+  SINGLE
+  MULTIPLE
+  RANKED
+}
+
+enum Visibility {
+  PUBLIC
+  UNLISTED
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+
+  lists List[]
+  items Item[]
+  votes Vote[]
+}
+
+model List {
+  id                    Int        @id @default(autoincrement())
+  code                  String     @unique
+  title                 String
+  description           String?
+  category              String     @default("General")
+  voteMode              VoteMode   @default(SINGLE)
+  maxChoices            Int        @default(1)
+  visibility            Visibility @default(PUBLIC)
+  hideResultsUntilVoted Boolean    @default(false)
+  allowOptionAdd        Boolean    @default(false)
+  isClosed              Boolean    @default(false)
+  expiresAt             DateTime?
+  createdAt             DateTime   @default(now())
+
+  ownerId Int
+  owner   User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  items   Item[]
+  votes   Vote[]
+
+  @@index([visibility, createdAt])
+  @@index([ownerId])
+}
+
+model Item {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+
+  listId    Int
+  list      List   @relation(fields: [listId], references: [id], onDelete: Cascade)
+  addedById Int?
+  addedBy   User?  @relation(fields: [addedById], references: [id], onDelete: SetNull)
+  votes     Vote[]
+
+  @@index([listId])
+}
+
+model Vote {
+  id        Int      @id @default(autoincrement())
+  voterKey  String
+  rank      Int?
+  points    Int      @default(1)
+  createdAt DateTime @default(now())
+
+  listId Int
+  list   List  @relation(fields: [listId], references: [id], onDelete: Cascade)
+  userId Int?
+  user   User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  itemId Int
+  item   Item  @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@unique([voterKey, itemId])
+  @@index([listId, voterKey])
+  @@index([itemId])
+}
