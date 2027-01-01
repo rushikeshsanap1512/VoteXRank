@@ -1,8 +1,13 @@
 # VoteXRank
 
+**Live App:** https://votexrank.vercel.app  
+**Live API Health:** https://votexrank-backend.onrender.com/health
+
 A real-time ranked polling web app built with Express 5, TypeScript, Prisma 7, PostgreSQL (Neon), Socket.io, React 19, Vite, and Tailwind CSS v4.
 
 Create polls with **Single Choice**, **Multiple Choice**, or **Ranked Choice (Borda points)** voting, share an alphanumeric 6-character room code or QR code, and watch leaderboards update live over WebSockets with zero login required to vote.
+
+*(Note: Backend runs on Render free tier, so the first request after inactivity may take 20–40 seconds to wake up.)*
 
 ## Key Features
 
@@ -21,33 +26,12 @@ Create polls with **Single Choice**, **Multiple Choice**, or **Ranked Choice (Bo
   - Allow signed-in voters to add new options.
   - Reset all votes to zero without deleting the poll.
   - Export results as CSV.
-- **Clean Editorial UI:** Warm paper background (`#FAF9F6`), crisp white cards (`#FFFFFF`), deep charcoal ink (`#18181B`), rich deep teal accent (`#0F766E`), custom geometric rising-rank logo mark, and Newsreader + Inter + JetBrains Mono typography.
 
-## Project Structure
+## Tech Stack
 
-```text
-VoteXRank/
-├── backend/
-│   ├── prisma/schema.prisma      # User, List, Item, Vote models (VoteMode & Visibility enums)
-│   ├── prisma.config.ts          # Prisma 7 datasource config
-│   └── src/
-│       ├── index.ts              # Express 5 + Socket.io server & global error handler
-│       ├── lib/
-│       │   ├── code.ts           # Guaranteed alphanumeric 6-char room code generator
-│       │   ├── prisma.ts         # PrismaClient singleton with pg adapter
-│       │   ├── ranking.ts        # Vote & Borda-point ranking calculator + room broadcaster
-│       │   └── socket.ts         # Socket.io rooms & live viewer counts
-│       ├── middleware/auth.ts    # requireAuth, optionalAuth, resolveVoterKey
-│       └── routes/               # /auth, /lists (including /vote, /reset, /export), /items
-└── frontend/
-    ├── public/favicon.svg        # Custom rising-rank geometric VoteXRank mark
-    ├── vercel.json               # SPA rewrite rules
-    └── src/
-        ├── api.ts                # Resilient fetch client (Render cold-start aware) + CSV export
-        ├── types.ts              # Shared TypeScript interfaces & helpers
-        ├── components/           # LogoMark, Navbar, ShareModal (QR)
-        └── pages/                # Explore, CreatePoll, PollPage, MyPolls, Login, Signup
-```
+- **Backend:** Node.js, Express 5, TypeScript, Prisma 7 (`@prisma/adapter-pg`), PostgreSQL (Neon), Socket.io, Zod, JWT, bcryptjs
+- **Frontend:** React 19, Vite, TypeScript, Tailwind CSS v4, React Router v7, Socket.io Client, `qrcode`
+- **Deployment:** Vercel (Frontend), Render (Backend), Neon (Managed PostgreSQL)
 
 ## API Reference
 
